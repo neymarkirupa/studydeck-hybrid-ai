@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1e8">
+    <meta name="description" content="Turn your study notes into five source-grounded flashcards and three practice questions with private-first hybrid AI.">
+    <title>StudyDeck — Make your notes stick</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="StudyDeck home">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>studydeck<span class="brand-dot">.</span></span>
+      </a>
+      <span class="topbar-note"><span class="online-dot" aria-hidden="true"></span> YOUR NOTES, YOUR CALL</span>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> STUDY SMARTER, NOT LONGER</p>
+          <h1>Make your notes<br><span>stick with you.</span></h1>
+          <p class="hero-intro">One set of notes in. Five flashcards and three practice questions out—each anchored to a quote from your source.</p>
+          <div class="hero-proof">
+            <span class="proof-icon" aria-hidden="true">⌁</span>
+            <span>On-device first, with optional cloud fallback.<br>Your notes are never saved by StudyDeck.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="deck-card deck-back"><span>03</span><b>Practice</b><i>Recall it.</i></div>
+          <div class="deck-card deck-mid"><span>02</span><b>Connect</b><i>Link ideas.</i></div>
+          <div class="deck-card deck-front"><span>01</span><b>Remember</b><i>One note at a time.</i></div>
+          <span class="orbit-label label-local">ON-DEVICE</span>
+          <span class="orbit-label label-cloud">OPT-IN CLOUD</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">01 / YOUR STUDY SESSION</p>
+            <h2 id="workspace-title">From your notes<br>to a better recall session.</h2>
+          </div>
+          <p class="workspace-aside">Nothing saved between visits.<br>Paste only notes you can share.</p>
+        </div>
+
+        <div class="study-grid">
+          <form id="study-form" class="note-card">
+            <div class="card-heading">
+              <div><span class="step-number">A</span><h3>Bring your notes</h3></div>
+              <span class="counter" id="char-count">0 / 8,000</span>
+            </div>
+            <label class="sr-only" for="study-notes">Study notes to make into flashcards</label>
+            <textarea id="study-notes" name="notes" maxlength="8000" placeholder="Paste a section from your notes, textbook, or class outline…" required></textarea>
+            <div class="sample-row">
+              <button id="load-example" class="text-button" type="button">Try a sample <span aria-hidden="true">↗</span></button>
+              <span class="sample-hint">Use material you’re allowed to share.</span>
+            </div>
+
+            <div class="privacy-control">
+              <div class="privacy-symbol" aria-hidden="true">◈</div>
+              <div class="privacy-copy">
+                <p class="privacy-title" id="allow-cloud-label">Allow cloud fallback</p>
+                <p>Off means on-device only. When enabled, your notes may go to Google-hosted Gemini if needed.</p>
+              </div>
+              <label class="switch">
+                <input id="allow-cloud" type="checkbox" role="switch" aria-labelledby="allow-cloud-label">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" id="make-deck" type="submit" disabled>
+                <span id="button-label">Check Firebase setup</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="button button-quiet" id="clear-notes" type="button">Clear</button>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <section class="results-card" aria-labelledby="results-heading">
+            <div class="card-heading results-heading">
+              <div><span class="step-number step-number-output">B</span><h3 id="results-heading">Your recall kit</h3></div>
+              <span class="source-pill" id="source-pill"><span></span> WAITING</span>
+            </div>
+            <div class="results-empty" id="results-empty">
+              <div class="empty-mark" aria-hidden="true"><span>✳</span></div>
+              <p>Your next study session starts here.</p>
+              <span>Add notes to create five flashcards and three practice questions.</span>
+            </div>
+            <div class="results-content" id="results-content" hidden>
+              <div class="result-section">
+                <div class="result-section-heading"><span>01</span><h4>Flashcards</h4><span class="result-count">5 CARDS</span></div>
+                <div id="flashcards" class="flashcard-list"></div>
+              </div>
+              <div class="result-section questions-section">
+                <div class="result-section-heading"><span>02</span><h4>Practice questions</h4><span class="result-count">3 QUESTIONS</span></div>
+                <ol id="practice-questions" class="question-list"></ol>
+              </div>
+              <p class="review-note"><span aria-hidden="true">↗</span> Check each source quote against your notes. AI can still misunderstand them.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="How StudyDeck handles AI and privacy">
+        <div class="how-item"><span class="how-index">01</span><div><h3>Prefer on-device</h3><p>Firebase AI Logic tries Chrome’s supported on-device model first. Device support and model availability vary.</p></div></div>
+        <div class="how-divider" aria-hidden="true"></div>
+        <div class="how-item"><span class="how-index">02</span><div><h3>Cloud only by choice</h3><p>With the switch on, cloud inference is allowed as a fallback. The result labels the source Firebase reports.</p></div></div>
+        <div class="how-divider" aria-hidden="true"></div>
+        <div class="how-item"><span class="how-index">03</span><div><h3>Keep your own notes</h3><p>StudyDeck keeps notes and results in this page’s memory only. Save what you need yourself.</p></div></div>
+      </section>
+
+      <section class="setup-notice" id="setup-notice" aria-labelledby="setup-title" hidden>
+        <div class="setup-icon" aria-hidden="true">!</div>
+        <div>
+          <h2 id="setup-title">Connect Firebase to make a deck</h2>
+          <p id="setup-message">AI is unavailable until Firebase AI Logic and App Check are configured. See the README for setup. This build cannot verify inference without your Firebase project settings.</p>
+        </div>
+      </section>
+      <p class="privacy-notice"><strong>Privacy &amp; study aid:</strong> StudyDeck does not persist notes or results. Your browser temporarily holds them while this tab is open; cloud inference sends the note to Google through Firebase AI Logic only after you opt in. Avoid sensitive or confidential material. Source quotes help you check the output, but AI may still make mistakes—verify facts with your original material. This is a study aid, not an authoritative source.</p>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#" aria-label="StudyDeck home">
+        <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>studydeck<span class="brand-dot">.</span></span>
+      </a>
+      <p>Learn it. Recall it. Make it stick.</p>
+      <span class="footer-tag">BUILT FOR BETTER RECALL</span>
+    </footer>
+  </body>
+</html>
